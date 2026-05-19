@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harusi Digital | Rido Tech Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --cream: #FAF7F2;
+    --dark: #1A1410;
+    --brown: #3D2B1F;
+    --rose: #C9847A;
+    --text: #2C1F17;
+    --muted: #7A6A60;
+    --nav-h: 72px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    display: none;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brown);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .lang-switcher {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.3s;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .lang-switcher:hover {
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #fff !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 2px !important;
+    font-size: 0.7rem;
+    display: none;
+  }
+
+  .nav-cta:hover { background: var(--brown); color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+    padding-top: var(--nav-h);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,20,16,0.15) 0%, rgba(26,20,16,0.5) 100%),
+      url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=85&auto=format&fit=crop') center/cover no-repeat;
+    transform: scale(1.04);
+    animation: slowZoom 12s ease-out forwards;
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1.04); }
+    to { transform: scale(1); }
+  }
+
+  .hero-content {
+    position: relative;
+    padding: 2rem 1.5rem 3rem;
+    color: #fff;
+    max-width: 100%;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.85);
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; flex-direction: column; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: #fff;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* ── SECTION INTRO ── */
+  .section-intro {
+    padding: 3rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: stretch;
+    background: var(--cream);
+  }
+
+  .intro-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+
+  .intro-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--dark);
+  }
+
+  .intro-heading em { font-style: italic; color: var(--gold); }
+
+  .intro-body {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .intro-stats {
+    display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--gold-light);
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--dark);
+    padding: 3rem 1.5rem;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .services-header .intro-label { color: var(--gold); }
+
+  .services-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-top: 0.8rem;
+  }
+
+  .services-header h2 em { font-style: italic; color: var(--gold); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5px;
+    background: rgba(201,169,110,0.15);
+  }
+
+  .service-card {
+    background: #221A15;
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .service-card:hover { background: #2C201A; }
+  .service-card:hover::before { width: 100%; }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(250,247,242,0.55);
+  }
+
+  .service-tags {
+    margin-top: 1rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.35);
+    padding: 0.2rem 0.5rem;
+    border-radius: 1px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 3rem 1.5rem;
+    background: var(--cream);
+  }
+
+  .how-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .how-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--dark);
+  }
+
+  .how-header h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .steps::before {
+    display: none;
+  }
+
+  .step {
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+
+  .step-num {
+    width: 4rem; height: 4rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    background: var(--cream);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ── GALLERY STRIP ── */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 250px);
+    gap: 3px;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.04); }
+
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.6), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+
+  .overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #fff;
+    font-style: italic;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: #FAF0E8;
+    padding: 3rem 1.5rem;
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 2.5rem; }
+
+  .testimonials-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--dark);
+  }
+
+  .testimonials-header h2 em { font-style: italic; color: var(--gold); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: #fff;
+    padding: 2rem;
+    position: relative;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  .testi-card:hover { border-color: var(--gold); }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+  }
+
+  .testi-text {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.2rem;
+  }
+
+  .testi-author {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .testi-location {
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  /* ── PACKAGES ── */
+  .packages {
+    padding: 3rem 1.5rem;
+    background: var(--cream);
+  }
+
+  .packages-header { text-align: center; margin-bottom: 2.5rem; }
+
+  .packages-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--dark);
+  }
+
+  .packages-header h2 em { font-style: italic; color: var(--gold); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .pkg-card {
+    border: 1px solid var(--gold-light);
+    padding: 2rem;
+    position: relative;
+    transition: box-shadow 0.3s;
+    background: #fff;
+  }
+
+  .pkg-card.featured {
+    background: var(--dark);
+    border-color: var(--gold);
+  }
+
+  .pkg-card:hover {
+    box-shadow: 0 12px 40px rgba(201,169,110,0.15);
+  }
+
+  .pkg-badge {
+    position: absolute;
+    top: -1px; right: 1.5rem;
+    background: var(--gold);
+    color: #fff;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+
+  .pkg-tier {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .pkg-card:not(.featured) .pkg-name { color: var(--dark); }
+  .pkg-card.featured .pkg-name { color: var(--cream); }
+
+  .pkg-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--gold);
+    margin: 1rem 0;
+  }
+
+  .pkg-price span {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .pkg-divider {
+    border: none;
+    border-top: 1px solid var(--gold-light);
+    margin: 1rem 0;
+  }
+
+  .pkg-card.featured .pkg-divider { border-color: rgba(201,169,110,0.3); }
+
+  .pkg-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pkg-features li {
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+
+  .pkg-card.featured .pkg-features li { color: rgba(250,247,242,0.7); }
+
+  .pkg-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.5rem;
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    position: relative;
+    min-height: 450px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(26,20,16,0.65), rgba(26,20,16,0.65)),
+      url('https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=1200&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+
+  .cta-content {
+    position: relative;
+    padding: 2.5rem 1.5rem;
+    max-width: 100%;
+  }
+
+  .cta-content .intro-label { color: var(--gold-light); }
+
+  .cta-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: #fff;
+    margin: 0.8rem 0 1rem;
+    line-height: 1.2;
+  }
+
+  .cta-content h2 em { font-style: italic; color: var(--gold-light); }
+
+  .cta-content p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 2.5rem 1.5rem 1.5rem;
+    color: rgba(250,247,242,0.6);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-brand span { color: var(--gold); }
+
+  .footer-about {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .footer-contact-item {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .footer-contact-item a { color: rgba(250,247,242,0.6); text-decoration: none; }
+  .footer-contact-item a:hover { color: var(--gold); }
+
+  .footer-col h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col li {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .footer-col a {
+    color: rgba(250,247,242,0.55);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    display: flex; flex-direction: column; gap: 1rem;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+
+  .footer-bottom a { color: rgba(250,247,242,0.4); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--gold); }
+
+  .social-links { display: flex; gap: 0.8rem; justify-content: center; }
+
+  .social-links a {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,247,242,0.5);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+
+  .social-links a:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── TABLET & LARGER SCREENS ── */
+  @media (min-width: 768px) {
+    nav {
+      padding: 0 2.5rem;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+    }
+
+    .nav-links {
+      display: flex;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+    }
+
+    .nav-cta {
+      display: inline-block;
+    }
+
+    .hero-content {
+      padding: 0 2rem 5rem;
+      max-width: 600px;
+    }
+
+    .hero-title {
+      font-size: 3rem;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      flex-direction: row;
+      gap: 1rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      font-size: 0.8rem;
+      padding: 1rem 2rem;
+    }
+
+    .section-intro {
+      padding: 5rem 2.5rem;
+      flex-direction: row;
+      gap: 4rem;
+    }
+
+    .intro-heading {
+      font-size: 2.4rem;
+    }
+
+    .intro-stats {
+      flex-direction: row;
+      gap: 2.5rem;
+    }
+
+    .services {
+      padding: 5rem 2.5rem;
+    }
+
+    .services-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .services-header h2 {
+      font-size: 2.4rem;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-card {
+      padding: 2.5rem 2rem;
+    }
+
+    .how {
+      padding: 5rem 2.5rem;
+    }
+
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 350px;
+    }
+
+    .testimonials {
+      padding: 5rem 2.5rem;
+    }
+
+    .testi-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .packages {
+      padding: 5rem 2.5rem;
+    }
+
+    .packages-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cta-band {
+      min-height: 500px;
+    }
+
+    .cta-content {
+      padding: 4rem 2rem;
+      max-width: 600px;
+    }
+
+    .cta-content h2 {
+      font-size: 2.8rem;
+    }
+
+    .cta-btns {
+      flex-direction: row;
+    }
+
+    footer {
+      padding: 4rem 2.5rem 2rem;
+    }
+
+    .footer-top {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  /* ── DESKTOP ── */
+  @media (min-width: 1024px) {
+    nav {
+      padding: 0 4rem;
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+    }
+
+    .nav-links {
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+    }
+
+    .hero-bg {
+      background-image: 
+        linear-gradient(to bottom, rgba(26,20,16,0.15) 0%, rgba(26,20,16,0.5) 100%),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1800&q=85&auto=format&fit=crop');
+    }
+
+    .hero-content {
+      padding: 0 5rem 7rem;
+      max-width: 780px;
+    }
+
+    .hero-title {
+      font-size: 5.5rem;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      max-width: 520px;
+    }
+
+    .section-intro {
+      padding: 6rem 5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+
+    .intro-heading {
+      font-size: 3.2rem;
+    }
+
+    .intro-stats {
+      gap: 2.5rem;
+    }
+
+    .services {
+      padding: 6rem 5rem;
+    }
+
+    .services-header h2 {
+      font-size: 3rem;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .service-card {
+      padding: 2.8rem 2.2rem;
+    }
+
+    .service-name {
+      font-size: 1.5rem;
+    }
+
+    .how {
+      padding: 6rem 5rem;
+    }
+
+    .how-header h2 {
+      font-size: 2.8rem;
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem);
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      display: block;
+    }
+
+    .gallery {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 400px;
+    }
+
+    .testimonials {
+      padding: 6rem 5rem;
+    }
+
+    .testi-quote {
+      font-size: 4rem;
+    }
+
+    .packages {
+      padding: 6rem 5rem;
+    }
+
+    .cta-band {
+      min-height: 520px;
+    }
+
+    .cta-content {
+      padding: 4rem 2rem;
+      max-width: 680px;
+    }
+
+    .cta-content h2 {
+      font-size: 3.5rem;
+    }
+
+    footer {
+      padding: 4rem 5rem 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Harusi<span>Digital</span></a>
+  <div class="nav-center">
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#how" data-i18n="nav_how">How It Works</a></li>
+      <li><a href="#packages" data-i18n="nav_packages">Packages</a></li>
+      <li><a href="#contact" class="nav-cta" data-i18n="nav_cta">Get Started</a></li>
+    </ul>
+    <button class="lang-switcher" id="langToggle">SW</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Rido Tech Solutions &nbsp;·&nbsp; Geita, Tanzania</p>
+    <h1 class="hero-title"><span data-i18n="hero_title_1">Make Your </span><em data-i18n="hero_title_2">Harusi</em><br><span data-i18n="hero_title_3">Unforgettable</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Digital solutions crafted for your special day — from Bulk SMS invitations to stunning E-Cards, event planning tech, and more. Tumefika harusi yako.</p>
+    <div class="hero-btns">
+      <a href="#packages" class="btn-primary" data-i18n="hero_btn_1">View Packages</a>
+      <a href="#services" class="btn-ghost" data-i18n="hero_btn_2">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section-intro" id="about">
+  <div>
+    <p class="intro-label" data-i18n="intro_label">Who We Are</p>
+    <h2 class="intro-heading"><span data-i18n="intro_heading_1">Technology That </span><em data-i18n="intro_heading_2">Celebrates</em><span data-i18n="intro_heading_3"> Love</span></h2>
+  </div>
+  <div>
+    <p class="intro-body" data-i18n="intro_body">Rido Tech Solutions brings world-class digital tools to Tanzanian weddings. We blend modern technology with the warmth of harusi traditions — helping couples send mass invitations, share digital E-Cards, coordinate vikao, and manage their big day with ease. Sisi ni timu ya wasomi wa teknolojia, tunapenda sherehe yako.</p>
+    <div class="intro-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label" data-i18n="stat_sms">SMS Sent</div>
+      </div>
+      <div>
+        <div class="stat-num">80+</div>
+        <div class="stat-label" data-i18n="stat_harusi">Harusi Served</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label" data-i18n="stat_satisfaction">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <p class="intro-label" data-i18n="services_label">What We Offer</p>
+    <h2><span data-i18n="services_heading_1">A Suite of </span><em data-i18n="services_heading_2">Wedding Tech</em><span data-i18n="services_heading_3"> Services</span></h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <span class="service-icon">💬</span>
+      <span class="service-num" data-i18n="service_num_01">01</span>
+      <div class="service-name" data-i18n="service_1_name">Harusi Bulk SMS</div>
+      <p class="service-desc" data-i18n="service_1_desc">Send personalised wedding invitations to hundreds of guests in seconds. Supports Swahili & English templates, scheduled delivery, and delivery reports.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_mass_sms">Mass SMS</span>
+        <span class="tag" data-i18n="tag_swahili">Swahili</span>
+        <span class="tag" data-i18n="tag_scheduled">Scheduled</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🎴</span>
+      <span class="service-num" data-i18n="service_num_02">02</span>
+      <div class="service-name" data-i18n="service_2_name">Digital E-Cards</div>
+      <p class="service-desc" data-i18n="service_2_desc">Beautiful, shareable digital wedding cards — designed to your theme, shareable via WhatsApp, Instagram, or link. No printing costs. Luxury feel.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_custom">Custom Design</span>
+        <span class="tag" data-i18n="tag_shareable">Shareable</span>
+        <span class="tag" data-i18n="tag_animated">Animated</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📅</span>
+      <span class="service-num" data-i18n="service_num_03">03</span>
+      <div class="service-name" data-i18n="service_3_name">Vikao Coordination</div>
+      <p class="service-desc" data-i18n="service_3_desc">Manage your pre-wedding meetings digitally — schedule vikao, send reminders to family and committee members, and track attendance seamlessly.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_reminders">Reminders</span>
+        <span class="tag" data-i18n="tag_rsvp">RSVP</span>
+        <span class="tag" data-i18n="tag_dashboard">Dashboard</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">🌐</span>
+      <span class="service-num" data-i18n="service_num_04">04</span>
+      <div class="service-name" data-i18n="service_4_name">Wedding Website</div>
+      <p class="service-desc" data-i18n="service_4_desc">A personalised wedding website for your love story — complete with countdown timer, RSVP form, photo gallery, and gift registry integration.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_custom_url">Custom URL</span>
+        <span class="tag" data-i18n="tag_rsvp">RSVP</span>
+        <span class="tag" data-i18n="tag_gallery">Gallery</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <span class="service-num" data-i18n="service_num_05">05</span>
+      <div class="service-name" data-i18n="service_5_name">WhatsApp Broadcast</div>
+      <p class="service-desc" data-i18n="service_5_desc">Reach your guests on WhatsApp with personalised messages, event updates, and day-of reminders — the platform they already use daily.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_broadcast">Broadcast</span>
+        <span class="tag" data-i18n="tag_media">Media</span>
+        <span class="tag" data-i18n="tag_updates">Updates</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <span class="service-num" data-i18n="service_num_06">06</span>
+      <div class="service-name" data-i18n="service_6_name">Guest Management</div>
+      <p class="service-desc" data-i18n="service_6_desc">Track RSVPs, meal preferences, table assignments, and attendance in one smart dashboard. Eliminate paper lists and last-minute chaos on the day.</p>
+      <div class="service-tags">
+        <span class="tag" data-i18n="tag_rsvp_tracking">RSVP Tracking</span>
+        <span class="tag" data-i18n="tag_seating">Seating</span>
+        <span class="tag" data-i18n="tag_reports">Reports</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header">
+    <p class="intro-label" data-i18n="how_label">The Process</p>
+    <h2><span data-i18n="how_heading_1">Simple Steps to Your </span><em data-i18n="how_heading_2">Digital Harusi</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">I</div>
+      <div class="step-title" data-i18n="step_1_title">Wasiliana Nasi</div>
+      <p class="step-desc" data-i18n="step_1_desc">Reach out via WhatsApp or our contact form. Tell us your wedding date, guest count, and what services you need.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">II</div>
+      <div class="step-title" data-i18n="step_2_title">Design & Plan</div>
+      <p class="step-desc" data-i18n="step_2_desc">We craft your custom E-Card designs and SMS templates, and set up your guest management system within 48 hours.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">III</div>
+      <div class="step-title" data-i18n="step_3_title">Approve & Launch</div>
+      <p class="step-desc" data-i18n="step_3_desc">Review everything and give the go-ahead. We send your bulk SMS, activate your website, and start tracking RSVPs.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">IV</div>
+      <div class="step-title" data-i18n="step_4_title">Celebrate!</div>
+      <p class="step-desc" data-i18n="step_4_desc">Enjoy your special day while our system handles day-of reminders and guest check-ins. You focus on love.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery">
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80&auto=format&fit=crop&crop=faces" alt="Wedding couple" loading="lazy">
+    <div class="overlay"><span class="overlay-text" data-i18n="gallery_1">Your love story, beautifully told</span></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80&auto=format&fit=crop" alt="Wedding ceremony" loading="lazy">
+    <div class="overlay"><span class="overlay-text" data-i18n="gallery_2">Sherehe yako</span></div>
+  </div>
+  <div class="gallery-item">
+    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=600&q=80&auto=format&fit=crop" alt="Wedding rings" loading="lazy">
+    <div class="overlay"><span class="overlay-text" data-i18n="gallery_3">Digital, elegant, memorable</span></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <p class="intro-label" data-i18n="testimonials_label">Stories</p>
+    <h2><span data-i18n="testimonials_heading_1">Couples Who </span><em data-i18n="testimonials_heading_2">Trusted Us</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text" data-i18n="testi_1">Rido Tech walitusaidia kutuma SMS kwa wageni wetu wote ndani ya dakika chache. Hakuna mgeni aliyekosa taarifa. Huduma bora sana!</p>
+      <div class="testi-author" data-i18n="testi_1_author">Amina & Hassan</div>
+      <div class="testi-location" data-i18n="testi_1_location">Dar es Salaam, Tanzania</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text" data-i18n="testi_2">The E-Cards were stunning. Every guest was impressed — they kept asking us who designed them. Worth every shilling. Our vikao coordination was also flawless.</p>
+      <div class="testi-author" data-i18n="testi_2_author">Grace & Peter</div>
+      <div class="testi-location" data-i18n="testi_2_location">Geita, Tanzania</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text" data-i18n="testi_3">Tumeshangaa jinsi teknolojia inavyoweza kufanya harusi kuwa rahisi na ya kisasa. Guest management system ilikuwa perfect — hakuna msongo wa orodha za karatasi.</p>
+      <div class="testi-author" data-i18n="testi_3_author">Fatuma & Juma</div>
+      <div class="testi-location" data-i18n="testi_3_location">Mwanza, Tanzania</div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-header">
+    <p class="intro-label" data-i18n="packages_label">Pricing</p>
+    <h2><span data-i18n="packages_heading_1">Choose Your </span><em data-i18n="packages_heading_2">Package</em></h2>
+  </div>
+  <div class="packages-grid">
+
+    <div class="pkg-card">
+      <div class="pkg-tier" data-i18n="pkg_tier_starter">Starter</div>
+      <div class="pkg-name" data-i18n="pkg_name_1">Karibu</div>
+      <div class="pkg-price">TSH 80,000 <span data-i18n="pkg_per_event">/ event</span></div>
+      <hr class="pkg-divider">
+      <ul class="pkg-features">
+        <li data-i18n="pkg_1_feature_1">Bulk SMS – up to 100 guests</li>
+        <li data-i18n="pkg_1_feature_2">1 Custom E-Card design</li>
+        <li data-i18n="pkg_1_feature_3">Swahili + English templates</li>
+        <li data-i18n="pkg_1_feature_4">Delivery reports</li>
+        <li data-i18n="pkg_1_feature_5">WhatsApp support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%;text-align:center;display:block;" data-i18n="pkg_btn">Get Started</a>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-badge" data-i18n="pkg_badge">Most Popular</div>
+      <div class="pkg-tier" data-i18n="pkg_tier_premium">Premium</div>
+      <div class="pkg-name" data-i18n="pkg_name_2">Sherehe</div>
+      <div class="pkg-price">TSH 180,000 <span data-i18n="pkg_per_event">/ event</span></div>
+      <hr class="pkg-divider">
+      <ul class="pkg-features">
+        <li data-i18n="pkg_2_feature_1">Bulk SMS – up to 250 guests</li>
+        <li data-i18n="pkg_2_feature_2">3 Custom E-Card designs</li>
+        <li data-i18n="pkg_2_feature_3">Wedding website</li>
+        <li data-i18n="pkg_2_feature_4">Vikao scheduling & reminders</li>
+        <li data-i18n="pkg_2_feature_5">RSVP tracking dashboard</li>
+        <li data-i18n="pkg_2_feature_6">WhatsApp broadcast</li>
+        <li data-i18n="pkg_2_feature_7">Priority support</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%;text-align:center;display:block;background:var(--gold);" data-i18n="pkg_btn">Get Started</a>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-tier" data-i18n="pkg_tier_ultimate">Ultimate</div>
+      <div class="pkg-name" data-i18n="pkg_name_3">Furaha Kamili</div>
+      <div class="pkg-price">TSH 350,000 <span data-i18n="pkg_per_event">/ event</span></div>
+      <hr class="pkg-divider">
+      <ul class="pkg-features">
+        <li data-i18n="pkg_3_feature_1">Unlimited SMS & WhatsApp</li>
+        <li data-i18n="pkg_3_feature_2">Unlimited E-Card designs</li>
+        <li data-i18n="pkg_3_feature_3">Full wedding website</li>
+        <li data-i18n="pkg_3_feature_4">Guest management system</li>
+        <li data-i18n="pkg_3_feature_5">Seating & table management</li>
+        <li data-i18n="pkg_3_feature_6">Day-of digital check-in</li>
+        <li data-i18n="pkg_3_feature_7">Post-event photo sharing</li>
+        <li data-i18n="pkg_3_feature_8">Dedicated coordinator</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:100%;text-align:center;display:block;" data-i18n="pkg_btn">Get Started</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-content">
+    <p class="intro-label" data-i18n="cta_label">Ready to Start?</p>
+    <h2><span data-i18n="cta_heading_1">Let's Plan Your </span><em data-i18n="cta_heading_2">Perfect Day</em><span data-i18n="cta_heading_3"> Together</span></h2>
+    <p data-i18n="cta_desc">Our team is ready to make your harusi digital, elegant, and stress-free. Reach out today — we typically respond within 2 hours.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/255765049403?text=Habari!%20Nataka%20kujua%20zaidi%20kuhusu%20Harusi%20Digital%20services" class="btn-primary" target="_blank" data-i18n="cta_whatsapp">📱 WhatsApp Us</a>
+      <a href="mailto:richardmabele35@gmail.com" class="btn-ghost" data-i18n="cta_email">✉️ Email Us</a>
+    </div>
+    <p style="margin-top:1.5rem;font-size:0.8rem;color:rgba(255,255,255,0.5);letter-spacing:0.08em;">+255 765 049 403 &nbsp;·&nbsp; richardmabele35@gmail.com &nbsp;·&nbsp; Geita, Tanzania</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Harusi<span>Digital</span></div>
+      <p class="footer-about" data-i18n="footer_about">A product of Rido Tech Solutions — bringing world-class digital tools to Tanzanian weddings. We combine technology with tradition.</p>
+      <div class="footer-contact-item">📍 Geita, Tanzania</div>
+      <div class="footer-contact-item">📞 <a href="tel:+255765049403">+255 765 049 403</a></div>
+      <div class="footer-contact-item">✉️ <a href="mailto:richardmabele35@gmail.com">richardmabele35@gmail.com</a></div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_col_services">Services</h4>
+      <ul>
+        <li><a href="#services" data-i18n="footer_link_sms">Bulk SMS</a></li>
+        <li><a href="#services" data-i18n="footer_link_cards">Digital E-Cards</a></li>
+        <li><a href="#services" data-i18n="footer_link_vikao">Vikao Coordination</a></li>
+        <li><a href="#services" data-i18n="footer_link_website">Wedding Website</a></li>
+        <li><a href="#services" data-i18n="footer_link_whatsapp">WhatsApp Broadcast</a></li>
+        <li><a href="#services" data-i18n="footer_link_guest">Guest Management</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_col_company">Company</h4>
+      <ul>
+        <li><a href="https://ridotechsolutions-tz.netlify.app/" target="_blank" data-i18n="footer_link_rido">Rido Tech Solutions</a></li>
+        <li><a href="#about" data-i18n="footer_link_about">About Us</a></li>
+        <li><a href="#packages" data-i18n="footer_link_packages">Packages</a></li>
+        <li><a href="#contact" data-i18n="footer_link_contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_col_connect">Connect</h4>
+      <div class="social-links" style="margin-bottom:1rem;">
+        <a href="https://wa.me/255765049403" target="_blank" title="WhatsApp">💬</a>
+        <a href="https://github.com/chiofx44" target="_blank" title="GitHub">🐙</a>
+        <a href="mailto:richardmabele35@gmail.com" title="Email">✉️</a>
+      </div>
+      <div class="footer-contact-item" style="font-size:0.8rem;color:rgba(250,247,242,0.4);" data-i18n="footer_hours">Mon–Sat: 8am – 7pm EAT</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="footer_copyright">© 2026 Rido Tech Solutions. All rights reserved.</p>
+    <p style="color:rgba(250,247,242,0.35);" data-i18n="footer_credit">Designed & Built with ❤️ in Geita, Tanzania</p>
+  </div>
+</footer>
+
+<script>
+  // Translation data
+  const translations = {
+    en: {
+      // Navigation
+      nav_services: "Services",
+      nav_how: "How It Works",
+      nav_packages: "Packages",
+      nav_cta: "Get Started",
+      
+      // Hero
+      hero_eyebrow: "Rido Tech Solutions · Geita, Tanzania",
+      hero_title_1: "Make Your ",
+      hero_title_2: "Harusi",
+      hero_title_3: "Unforgettable",
+      hero_sub: "Digital solutions crafted for your special day — from Bulk SMS invitations to stunning E-Cards, event planning tech, and more. Tumefika harusi yako.",
+      hero_btn_1: "View Packages",
+      hero_btn_2: "Explore Services",
+      
+      // Intro
+      intro_label: "Who We Are",
+      intro_heading_1: "Technology That ",
+      intro_heading_2: "Celebrates",
+      intro_heading_3: " Love",
+      intro_body: "Rido Tech Solutions brings world-class digital tools to Tanzanian weddings. We blend modern technology with the warmth of harusi traditions — helping couples send mass invitations, share digital E-Cards, coordinate vikao, and manage their big day with ease. Sisi ni timu ya wasomi wa teknolojia, tunapenda sherehe yako.",
+      stat_sms: "SMS Sent",
+      stat_harusi: "Harusi Served",
+      stat_satisfaction: "Satisfaction",
+      
+      // Services
+      services_label: "What We Offer",
+      services_heading_1: "A Suite of ",
+      services_heading_2: "Wedding Tech",
+      services_heading_3: " Services",
+      service_num_01: "01",
+      service_num_02: "02",
+      service_num_03: "03",
+      service_num_04: "04",
+      service_num_05: "05",
+      service_num_06: "06",
+      service_1_name: "Harusi Bulk SMS",
+      service_1_desc: "Send personalised wedding invitations to hundreds of guests in seconds. Supports Swahili & English templates, scheduled delivery, and delivery reports.",
+      service_2_name: "Digital E-Cards",
+      service_2_desc: "Beautiful, shareable digital wedding cards — designed to your theme, shareable via WhatsApp, Instagram, or link. No printing costs. Luxury feel.",
+      service_3_name: "Vikao Coordination",
+      service_3_desc: "Manage your pre-wedding meetings digitally — schedule vikao, send reminders to family and committee members, and track attendance seamlessly.",
+      service_4_name: "Wedding Website",
+      service_4_desc: "A personalised wedding website for your love story — complete with countdown timer, RSVP form, photo gallery, and gift registry integration.",
+      service_5_name: "WhatsApp Broadcast",
+      service_5_desc: "Reach your guests on WhatsApp with personalised messages, event updates, and day-of reminders — the platform they already use daily.",
+      service_6_name: "Guest Management",
+      service_6_desc: "Track RSVPs, meal preferences, table assignments, and attendance in one smart dashboard. Eliminate paper lists and last-minute chaos on the day.",
+      tag_mass_sms: "Mass SMS",
+      tag_swahili: "Swahili",
+      tag_scheduled: "Scheduled",
+      tag_custom: "Custom Design",
+      tag_shareable: "Shareable",
+      tag_animated: "Animated",
+      tag_reminders: "Reminders",
+      tag_rsvp: "RSVP",
+      tag_dashboard: "Dashboard",
+      tag_custom_url: "Custom URL",
+      tag_gallery: "Gallery",
+      tag_broadcast: "Broadcast",
+      tag_media: "Media",
+      tag_updates: "Updates",
+      tag_rsvp_tracking: "RSVP Tracking",
+      tag_seating: "Seating",
+      tag_reports: "Reports",
+      
+      // How it works
+      how_label: "The Process",
+      how_heading_1: "Simple Steps to Your ",
+      how_heading_2: "Digital Harusi",
+      step_1_title: "Wasiliana Nasi",
+      step_1_desc: "Reach out via WhatsApp or our contact form. Tell us your wedding date, guest count, and what services you need.",
+      step_2_title: "Design & Plan",
+      step_2_desc: "We craft your custom E-Card designs and SMS templates, and set up your guest management system within 48 hours.",
+      step_3_title: "Approve & Launch",
+      step_3_desc: "Review everything and give the go-ahead. We send your bulk SMS, activate your website, and start tracking RSVPs.",
+      step_4_title: "Celebrate!",
+      step_4_desc: "Enjoy your special day while our system handles day-of reminders and guest check-ins. You focus on love.",
+      
+      // Gallery
+      gallery_1: "Your love story, beautifully told",
+      gallery_2: "Sherehe yako",
+      gallery_3: "Digital, elegant, memorable",
+      
+      // Testimonials
+      testimonials_label: "Stories",
+      testimonials_heading_1: "Couples Who ",
+      testimonials_heading_2: "Trusted Us",
+      testi_1: "Rido Tech walitusaidia kutuma SMS kwa wageni wetu wote ndani ya dakika chache. Hakuna mgeni aliyekosa taarifa. Huduma bora sana!",
+      testi_1_author: "Amina & Hassan",
+      testi_1_location: "Dar es Salaam, Tanzania",
+      testi_2: "The E-Cards were stunning. Every guest was impressed — they kept asking us who designed them. Worth every shilling. Our vikao coordination was also flawless.",
+      testi_2_author: "Grace & Peter",
+      testi_2_location: "Geita, Tanzania",
+      testi_3: "Tumeshangaa jinsi teknolojia inavyoweza kufanya harusi kuwa rahisi na ya kisasa. Guest management system ilikuwa perfect — hakuna msongo wa orodha za karatasi.",
+      testi_3_author: "Fatuma & Juma",
+      testi_3_location: "Mwanza, Tanzania",
+      
+      // Packages
+      packages_label: "Pricing",
+      packages_heading_1: "Choose Your ",
+      packages_heading_2: "Package",
+      pkg_tier_starter: "Starter",
+      pkg_tier_premium: "Premium",
+      pkg_tier_ultimate: "Ultimate",
+      pkg_name_1: "Karibu",
+      pkg_name_2: "Sherehe",
+      pkg_name_3: "Furaha Kamili",
+      pkg_per_event: "/ event",
+      pkg_badge: "Most Popular",
+      pkg_btn: "Get Started",
+      pkg_1_feature_1: "Bulk SMS – up to 100 guests",
+      pkg_1_feature_2: "1 Custom E-Card design",
+      pkg_1_feature_3: "Swahili + English templates",
+      pkg_1_feature_4: "Delivery reports",
+      pkg_1_feature_5: "WhatsApp support",
+      pkg_2_feature_1: "Bulk SMS – up to 250 guests",
+      pkg_2_feature_2: "3 Custom E-Card designs",
+      pkg_2_feature_3: "Wedding website",
+      pkg_2_feature_4: "Vikao scheduling & reminders",
+      pkg_2_feature_5: "RSVP tracking dashboard",
+      pkg_2_feature_6: "WhatsApp broadcast",
+      pkg_2_feature_7: "Priority support",
+      pkg_3_feature_1: "Unlimited SMS & WhatsApp",
+      pkg_3_feature_2: "Unlimited E-Card designs",
+      pkg_3_feature_3: "Full wedding website",
+      pkg_3_feature_4: "Guest management system",
+      pkg_3_feature_5: "Seating & table management",
+      pkg_3_feature_6: "Day-of digital check-in",
+      pkg_3_feature_7: "Post-event photo sharing",
+      pkg_3_feature_8: "Dedicated coordinator",
+      
+      // CTA
+      cta_label: "Ready to Start?",
+      cta_heading_1: "Let's Plan Your ",
+      cta_heading_2: "Perfect Day",
+      cta_heading_3: " Together",
+      cta_desc: "Our team is ready to make your harusi digital, elegant, and stress-free. Reach out today — we typically respond within 2 hours.",
+      cta_whatsapp: "📱 WhatsApp Us",
+      cta_email: "✉️ Email Us",
+      
+      // Footer
+      footer_about: "A product of Rido Tech Solutions — bringing world-class digital tools to Tanzanian weddings. We combine technology with tradition.",
+      footer_col_services: "Services",
+      footer_col_company: "Company",
+      footer_col_connect: "Connect",
+      footer_link_sms: "Bulk SMS",
+      footer_link_cards: "Digital E-Cards",
+      footer_link_vikao: "Vikao Coordination",
+      footer_link_website: "Wedding Website",
+      footer_link_whatsapp: "WhatsApp Broadcast",
+      footer_link_guest: "Guest Management",
+      footer_link_rido: "Rido Tech Solutions",
+      footer_link_about: "About Us",
+      footer_link_packages: "Packages",
+      footer_link_contact: "Contact",
+      footer_hours: "Mon–Sat: 8am – 7pm EAT",
+      footer_copyright: "© 2026 Rido Tech Solutions. All rights reserved.",
+      footer_credit: "Designed & Built with ❤️ in Geita, Tanzania",
+    },
+    sw: {
+      // Navigation
+      nav_services: "Huduma",
+      nav_how: "Jinsi Inavyofanya Kazi",
+      nav_packages: "Pakiti",
+      nav_cta: "Kuanza",
+      
+      // Hero
+      hero_eyebrow: "Rido Tech Solutions · Geita, Tanzania",
+      hero_title_1: "Fanya Harusi Yako ",
+      hero_title_2: "Isiwesekane",
+      hero_title_3: "",
+      hero_sub: "Suluhisho la kidijitali lililochorwa kwa ajili ya siku yako maalum — kutoka kwa ujumbe wa SMS kwa wingi hadi kwa Kaadi za Kidijitali zenye mwonezeko, teknolojia ya kupanga matukio, na zaidi. Tumefika harusi yako.",
+      hero_btn_1: "Tazama Pakiti",
+      hero_btn_2: "Chunguza Huduma",
+      
+      // Intro
+      intro_label: "Nani Tunao",
+      intro_heading_1: "Teknolojia Inayofanya ",
+      intro_heading_2: "Sherehe",
+      intro_heading_3: "",
+      intro_body: "Rido Tech Solutions inabadilisha sanaa ya harusi kwa kuletwa kwa zana za kidijitali za ulimwengu — kwa kuweka moja jukumu la kumfanya teknolojia na joto la jadi za harusi. Tunatumudu kuweka wageni wengi wanatuma ujumbe moja, kusambaza Kaadi za Kidijitali, kuandaa vikao, na kusimamia siku kuu kwa urahisi. Sisi ni timu ya wasomi wa teknolojia, tunapenda sherehe yako.",
+      stat_sms: "SMS Zilitumwa",
+      stat_harusi: "Harusi Zilizotumika",
+      stat_satisfaction: "Kuridhika",
+      
+      // Services
+      services_label: "Tunachoo Kutoa",
+      services_heading_1: "Mkutano wa ",
+      services_heading_2: "Huduma za Harusi za Kidijitali",
+      services_heading_3: "",
+      service_num_01: "01",
+      service_num_02: "02",
+      service_num_03: "03",
+      service_num_04: "04",
+      service_num_05: "05",
+      service_num_06: "06",
+      service_1_name: "Harusi Bulk SMS",
+      service_1_desc: "Tuma mwaliko wa harusi unaokoletwa kwa wageni mamia kwa sekunde. Inasaidia vigezo vya Kiswahili & Kiingereza, kumjadili kumtuma, na ripoti za kumjadili.",
+      service_2_name: "Kaadi za Kidijitali",
+      service_2_desc: "Kaadi za harusi zenye mwonezeko na zinazoweza kusambazwa — zilizoubuniwa kwa muundo wako, zinazoweza kusambazwa kupitia WhatsApp, Instagram, au kiungo. Hakuna gharama za kuchapisha. Heshima ya juu.",
+      service_3_name: "Ukurugenzi wa Vikao",
+      service_3_desc: "Simamia mikutano yako kabla ya harusi kwa kidijitali — jadili vikao, tuma onyo kwa wanajamaa na wajumbe wa kamati, na fuatilia uwiano kwa urahisi.",
+      service_4_name: "Wavuti ya Harusi",
+      service_4_desc: "Tovuti ya harusi iliyobainika kwa hadithi yako ya upendo — kwa kukamilisha jukumu la kumzibua muda, fomu ya RSVP, galeria ya picha, na ujumuisho wa rejista ya zawadi.",
+      service_5_name: "Ujumbe wa Mkondo wa WhatsApp",
+      service_5_desc: "Kamatia wageni wako kwenye WhatsApp kwa ujumbe unaokoletwa, sasisho la matukio, na onyo kwa siku — jukumu linalotumiwa kila siku.",
+      service_6_name: "Usimamizi wa Wageni",
+      service_6_desc: "Fuatilia RSVP, upendeleo wa chakula, ujumuisho wa meza, na uwiano katika dashboard moja akili. Ondoa orodha ya karatasi na machafuko ya mwisho sana.",
+      tag_mass_sms: "SMS kwa Wingi",
+      tag_swahili: "Kiswahili",
+      tag_scheduled: "Jamaa",
+      tag_custom: "Muundo Unaokoletwa",
+      tag_shareable: "Kinachoweza Kusambazwa",
+      tag_animated: "Kwa Mwonezeko",
+      tag_reminders: "Onyo",
+      tag_rsvp: "RSVP",
+      tag_dashboard: "Bodi",
+      tag_custom_url: "URL Inayokoletwa",
+      tag_gallery: "Galeria",
+      tag_broadcast: "Mkondo",
+      tag_media: "Vigezo",
+      tag_updates: "Sasisho",
+      tag_rsvp_tracking: "Kufuatilia RSVP",
+      tag_seating: "Kukaa",
+      tag_reports: "Ripoti",
+      
+      // How it works
+      how_label: "Mchakato",
+      how_heading_1: "Hatua Rahisi kwa Harusi Yako ",
+      how_heading_2: "ya Kidijitali",
+      step_1_title: "Wasiliana Nasi",
+      step_1_desc: "Wasiliana kupitia WhatsApp au fomu yetu ya mawasiliano. Tuambie tarehe ya harusi yako, idadi ya wageni, na huduma gani unazohitaji.",
+      step_2_title: "Muundo & Kupanga",
+      step_2_desc: "Tunabunia miundo yako ya Kaadi za Kidijitali na vigezo vya SMS, na kusanidi mfumo wako wa usimamizi wa wageni ndani ya saa 48.",
+      step_3_title: "Kukubaliana & Kuanza",
+      step_3_desc: "Angalia kila kitu na nipa kibali. Tunatuma SMS yako ya wingi, tunafungua tovuti yako, na kuanza kufuatilia RSVP.",
+      step_4_title: "Sherehe!",
+      step_4_desc: "Furahia siku yako maalum wakati mfumo wetu unasimamia onyo za siku-of na kuingia kwa wageni. Wewe unalenga upendo.",
+      
+      // Gallery
+      gallery_1: "Hadithi yako ya upendo, iliyobuniwa vizuri",
+      gallery_2: "Sherehe yako",
+      gallery_3: "Kidijitali, kilichobuniwa, kinachokuwezesha",
+      
+      // Testimonials
+      testimonials_label: "Hadithi",
+      testimonials_heading_1: "Ndugu Walichothumini ",
+      testimonials_heading_2: "Sisi",
+      testi_1: "Rido Tech walitusaidia kutuma SMS kwa wageni wetu wote ndani ya dakika chache. Hakuna mgeni aliyekosa taarifa. Huduma bora sana!",
+      testi_1_author: "Amina & Hassan",
+      testi_1_location: "Dar es Salaam, Tanzania",
+      testi_2: "Kaadi za Kidijitali zilikuwa zenye mwonezeko. Kila mgeni alikuwa na furaha — walikuwa wanaotaka kujua nani aliyezibuni. Gharama sawa kila shilingi. Ukurugenzi wetu wa vikao ulikuwa kamili.",
+      testi_2_author: "Grace & Peter",
+      testi_2_location: "Geita, Tanzania",
+      testi_3: "Tumeshangaa jinsi teknolojia inavyoweza kufanya harusi kuwa rahisi na ya kisasa. Mfumo wa usimamizi wa wageni ulikuwa kamili — hakuna msongo wa orodha za karatasi.",
+      testi_3_author: "Fatuma & Juma",
+      testi_3_location: "Mwanza, Tanzania",
+      
+      // Packages
+      packages_label: "Bei",
+      packages_heading_1: "Chagua ",
+      packages_heading_2: "Pakiti Yako",
+      pkg_tier_starter: "Kuanza",
+      pkg_tier_premium: "Kuu",
+      pkg_tier_ultimate: "Kamili",
+      pkg_name_1: "Karibu",
+      pkg_name_2: "Sherehe",
+      pkg_name_3: "Furaha Kamili",
+      pkg_per_event: "/ matukio",
+      pkg_badge: "Inayopendekezwa",
+      pkg_btn: "Kuanza",
+      pkg_1_feature_1: "Bulk SMS – hadi wageni 100",
+      pkg_1_feature_2: "Muundo 1 wa Kaadi za Kidijitali",
+      pkg_1_feature_3: "Vigezo vya Kiswahili + Kiingereza",
+      pkg_1_feature_4: "Ripoti za kumjadili",
+      pkg_1_feature_5: "Msaada wa WhatsApp",
+      pkg_2_feature_1: "Bulk SMS – hadi wageni 250",
+      pkg_2_feature_2: "Miundo 3 ya Kaadi za Kidijitali",
+      pkg_2_feature_3: "Tovuti ya harusi",
+      pkg_2_feature_4: "Ukurugenzi wa vikao & onyo",
+      pkg_2_feature_5: "Bodi ya kufuatilia RSVP",
+      pkg_2_feature_6: "Mkondo wa WhatsApp",
+      pkg_2_feature_7: "Msaada wa kuu",
+      pkg_3_feature_1: "SMS & WhatsApp bila kuzuia",
+      pkg_3_feature_2: "Miundo ya Kaadi za Kidijitali bila kuzuia",
+      pkg_3_feature_3: "Tovuti kamili ya harusi",
+      pkg_3_feature_4: "Mfumo wa usimamizi wa wageni",
+      pkg_3_feature_5: "Usimamizi wa meza na kukaa",
+      pkg_3_feature_6: "Kuingia kwa kidijitali kwa siku",
+      pkg_3_feature_7: "Kusambaza picha baada ya matukio",
+      pkg_3_feature_8: "Mgombea aliyeteuliwa",
+      
+      // CTA
+      cta_label: "Tayari Kuanza?",
+      cta_heading_1: "Hebu Tupange Siku Yako ",
+      cta_heading_2: "Kamili",
+      cta_heading_3: " Pamoja",
+      cta_desc: "Timu yetu iko tayari kufanya harusi yako kidijitali, kilichobuniwa, na bila dhiki. Wasiliana leo — tunakujibu kwa kawaida ndani ya saa 2.",
+      cta_whatsapp: "📱 Tupigie Simu WhatsApp",
+      cta_email: "✉️ Tuandikie",
+      
+      // Footer
+      footer_about: "Bidhaa ya Rido Tech Solutions — inabadilisha zana za kidijitali za ulimwengu kwa harusi ya Tanzania. Tunachanganya teknolojia na jadi.",
+      footer_col_services: "Huduma",
+      footer_col_company: "Kampuni",
+      footer_col_connect: "Unganisha",
+      footer_link_sms: "Bulk SMS",
+      footer_link_cards: "Kaadi za Kidijitali",
+      footer_link_vikao: "Ukurugenzi wa Vikao",
+      footer_link_website: "Tovuti ya Harusi",
+      footer_link_whatsapp: "Mkondo wa WhatsApp",
+      footer_link_guest: "Usimamizi wa Wageni",
+      footer_link_rido: "Rido Tech Solutions",
+      footer_link_about: "Kuhusu Sisi",
+      footer_link_packages: "Pakiti",
+      footer_link_contact: "Wasiliana",
+      footer_hours: "Jumatatu–Jumamosi: 8am – 7pm EAT",
+      footer_copyright: "© 2026 Rido Tech Solutions. Haki zote zimehifadhiwa.",
+      footer_credit: "Iliyoubuniwa & Iliyojengwa kwa ❤️ huko Geita, Tanzania",
+    }
+  };
+
+  // Get current language from localStorage or default to 'en'
+  let currentLang = localStorage.getItem('language') || 'en';
+
+  // Set initial language button text
+  function updateLangButton() {
+    const button = document.getElementById('langToggle');
+    button.textContent = currentLang === 'en' ? 'SW' : 'EN';
+  }
+
+  // Translate page
+  function translatePage() {
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[currentLang][key]) {
+        el.textContent = translations[currentLang][key];
+      }
+    });
+  }
+
+  // Language toggle
+  document.getElementById('langToggle').addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'sw' : 'en';
+    localStorage.setItem('language', currentLang);
+    updateLangButton();
+    translatePage();
+  });
+
+  // Initialize
+  updateLangButton();
+  translatePage();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.service-card, .step, .testi-card, .pkg-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }, i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 40
+      ? '0 4px 24px rgba(0,0,0,0.08)'
+      : 'none';
+  });
+</script>
+
+</body>
+</html>
